@@ -1,0 +1,8 @@
+node_modules
+dist
+tmp
+Dockerfile*
+README.md
+.env
+npm-debug.log*
+angular-errors.log

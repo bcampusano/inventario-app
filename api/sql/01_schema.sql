@@ -1,0 +1,18 @@
+CREATE TABLE IF NOT EXISTS products (
+  id SERIAL PRIMARY KEY,
+  code VARCHAR(50) UNIQUE NOT NULL,
+  description VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS branches (
+  id SERIAL PRIMARY KEY,
+  code VARCHAR(50) UNIQUE NOT NULL,
+  description VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS stock (
+  product_id INT NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+  branch_id  INT NOT NULL REFERENCES branches(id) ON DELETE CASCADE,
+  quantity   INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (product_id, branch_id)
+);
